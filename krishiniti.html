@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KrishiNiti — India Crop Economics 2024-25</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'DM Sans',sans-serif;background:#FAF7F0;color:#1A1A0F;font-size:15px;line-height:1.65}
+:root{
+  --cream:#FAF7F0;--dark:#1A1A0F;--green:#2D5016;--lime:#7CB518;--gold:#C9A84C;--sage:#8BA888;
+  --fh:'Playfair Display',serif;--fb:'DM Sans',sans-serif;--fm:'DM Mono',monospace;
+  --r:12px;--rs:8px;
+}
+
+/* NAV */
+#topnav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(26,26,15,0.97);display:flex;align-items:center;justify-content:space-between;padding:0 1.5rem;height:56px;border-bottom:1px solid rgba(124,181,24,0.2)}
+.logo{font-family:var(--fh);font-size:1.25rem;color:#7CB518;cursor:pointer;letter-spacing:-.5px}
+.logo b{color:#C9A84C;font-weight:900}
+.navlinks{display:flex;gap:4px;align-items:center}
+.navbtn{background:none;border:none;color:#aaa;font-family:var(--fb);font-size:13px;padding:6px 12px;border-radius:6px;cursor:pointer;transition:all .15s}
+.navbtn:hover,.navbtn.active{background:rgba(124,181,24,0.15);color:#7CB518}
+.navbtn.cta{background:#7CB518;color:#1A1A0F;font-weight:500;margin-left:6px}
+.navbtn.cta:hover{background:#9cd428}
+
+/* PAGES */
+.page{display:none;min-height:calc(100vh - 56px);margin-top:56px}
+.page.on{display:block}
+
+/* ══ HOME ══ */
+#home{background:#1A1A0F;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - 56px);padding:3rem 1.5rem}
+.hbg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 50% 40%,rgba(124,181,24,0.13) 0%,transparent 70%)}
+.hcontent{position:relative;z-index:2;text-align:center;max-width:780px}
+.eyebrow{font-family:var(--fm);font-size:11px;color:#7CB518;letter-spacing:3px;text-transform:uppercase;margin-bottom:1.25rem}
+.htitle{font-family:var(--fh);font-size:clamp(2.4rem,6vw,4.8rem);line-height:1.05;color:#fff;margin-bottom:.75rem;font-weight:900}
+.htitle em{color:#7CB518;font-style:normal}
+.hsub{color:#aaa;font-size:1rem;max-width:520px;margin:0 auto 2rem;line-height:1.7}
+.pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:2.5rem}
+.pill{background:rgba(255,255,255,0.07);border:1px solid rgba(124,181,24,0.3);color:#bbb;font-size:11px;padding:5px 14px;border-radius:20px;font-family:var(--fm)}
+.hbtns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem}
+.btn{font-family:var(--fb);font-size:14px;padding:12px 28px;border-radius:var(--r);border:none;cursor:pointer;transition:all .2s}
+.btn-g{background:#7CB518;color:#1A1A0F;font-weight:500}
+.btn-g:hover{background:#9cd428;transform:translateY(-1px)}
+.btn-o{background:transparent;border:1.5px solid rgba(255,255,255,0.2);color:#fff}
+.btn-o:hover{border-color:#7CB518;color:#7CB518}
+.hstats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.08);border-radius:var(--r);overflow:hidden;max-width:680px;width:100%;margin:0 auto}
+.hstat{background:rgba(26,26,15,0.6);padding:1.25rem .75rem;text-align:center}
+.hsnum{font-family:var(--fh);font-size:1.7rem;color:#7CB518;font-weight:700}
+.hslbl{font-size:10px;color:#777;margin-top:3px;font-family:var(--fm)}
+.field-svg{position:absolute;bottom:0;left:0;right:0;pointer-events:none}
+
+/* ══ CROPS PAGE ══ */
+#crops{background:var(--cream)}
+.page-head{background:#1A1A0F;padding:3rem 1.5rem 2.5rem;text-align:center}
+.page-head h1{font-family:var(--fh);font-size:2.4rem;color:#fff;margin-bottom:.4rem}
+.page-head p{color:#888;font-size:.95rem}
+.crops-wrap{max-width:1180px;margin:0 auto;padding:2.5rem 1.5rem}
+.catnav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:2rem;justify-content:center}
+.catbtn{padding:8px 22px;border-radius:30px;border:1.5px solid rgba(45,80,22,0.25);background:transparent;font-family:var(--fb);font-size:13px;color:#444;cursor:pointer;transition:all .2s}
+.catbtn:hover{border-color:var(--green);color:var(--green)}
+.catbtn.on{background:var(--green);color:#fff;border-color:var(--green);font-weight:500}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.ccard{background:#fff;border-radius:var(--r);border:1px solid rgba(45,80,22,0.12);padding:1.3rem;cursor:pointer;transition:all .22s;position:relative;overflow:hidden}
+.ccard::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:#7CB518;transform:scaleX(0);transform-origin:left;transition:transform .22s}
+.ccard:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(26,26,15,0.10);border-color:#7CB518}
+.ccard:hover::after{transform:scaleX(1)}
+.cicon{font-size:2rem;margin-bottom:.6rem}
+.cseason{font-family:var(--fm);font-size:10px;color:var(--sage);letter-spacing:2px;text-transform:uppercase;margin-bottom:.25rem}
+.cname{font-family:var(--fh);font-size:1.1rem;color:var(--dark);margin-bottom:.75rem;font-weight:700}
+.cmini{display:flex;flex-direction:column;gap:3px}
+.crow{display:flex;justify-content:space-between;font-size:12px}
+.clbl{color:#999}
+.cval{font-weight:500}
+.cbadge{display:inline-block;font-size:10px;font-weight:500;padding:3px 9px;border-radius:20px;margin-top:8px}
+.bg-ok{background:#e8f5e9;color:#2e7d32}
+.bg-warn{background:#fff8e1;color:#e65100}
+.bg-bad{background:#ffebee;color:#c62828}
+
+/* ══ DETAIL PAGE ══ */
+#detail{background:var(--cream)}
+.dhead{background:#1A1A0F;padding:3rem 1.5rem 2rem;position:relative;overflow:hidden}
+.dhead-glow{position:absolute;inset:0;background:radial-gradient(ellipse 50% 100% at 80% 50%,rgba(124,181,24,0.12),transparent 70%)}
+.dhead-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
+.backbtn{display:inline-flex;align-items:center;gap:5px;color:#aaa;font-size:12px;cursor:pointer;margin-bottom:1.25rem;background:none;border:none;font-family:var(--fm);padding:0;transition:color .15s}
+.backbtn:hover{color:#7CB518}
+.drow{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.dleft .dicon{font-size:2.8rem;margin-bottom:.4rem}
+.dleft .dseasontag{font-family:var(--fm);font-size:11px;color:#7CB518;letter-spacing:2px;text-transform:uppercase;margin-bottom:.3rem}
+.dleft .dname{font-family:var(--fh);font-size:2.6rem;color:#fff;font-weight:900;line-height:1}
+.dleft .dsci{font-size:12px;color:#666;margin-top:.25rem;font-style:italic}
+.dkpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,0.1);border-radius:var(--r);overflow:hidden;min-width:420px}
+@media(max-width:660px){.dkpis{grid-template-columns:repeat(2,1fr);min-width:unset;width:100%}}
+.dkpi{background:rgba(26,26,15,0.55);padding:.9rem .75rem;text-align:center}
+.dkpiv{font-family:var(--fh);font-size:1.4rem;color:#7CB518;font-weight:700}
+.dkpil{font-size:10px;color:#777;font-family:var(--fm);margin-top:2px}
+
+.dbody{max-width:1100px;margin:0 auto;padding:2rem 1.5rem}
+.dtabs{display:flex;gap:0;border-bottom:2px solid rgba(45,80,22,0.12);margin-bottom:1.75rem;flex-wrap:wrap}
+.dtab{padding:10px 18px;font-size:13px;font-weight:500;border:none;background:transparent;cursor:pointer;color:#888;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .18s;font-family:var(--fb)}
+.dtab:hover{color:var(--green)}
+.dtab.on{color:var(--green);border-bottom-color:var(--green)}
+.dpanel{display:none}
+.dpanel.on{display:block}
+
+/* cards */
+.dc{background:#fff;border-radius:var(--r);border:1px solid rgba(45,80,22,0.09);padding:1.4rem;margin-bottom:1.1rem}
+.dct{font-family:var(--fm);font-size:10px;letter-spacing:2px;color:var(--sage);text-transform:uppercase;margin-bottom:1rem;font-weight:500}
+.m4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:1.1rem}
+@media(max-width:600px){.m4{grid-template-columns:repeat(2,1fr)}}
+.mbox{background:var(--cream);border-radius:var(--rs);padding:.9rem 1.1rem}
+.mbl{font-size:11px;color:#999;margin-bottom:3px}
+.mbv{font-family:var(--fh);font-size:1.5rem;font-weight:700}
+.mbs{font-size:10px;color:#bbb;margin-top:2px;font-family:var(--fm)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;margin-bottom:1.1rem}
+@media(max-width:580px){.two{grid-template-columns:1fr}}
+.ct{width:100%;border-collapse:collapse;font-size:12px}
+.ct th{text-align:left;padding:7px 10px;font-weight:500;color:#888;font-family:var(--fm);font-size:10px;letter-spacing:1px;border-bottom:1px solid rgba(0,0,0,.06)}
+.ct td{padding:8px 10px;border-bottom:1px solid rgba(0,0,0,.04)}
+.ct tr:last-child td{border-bottom:none}
+.ct tr:hover td{background:rgba(124,181,24,.04)}
+.eq{background:var(--cream);border-left:3px solid #7CB518;border-radius:0 var(--rs) var(--rs) 0;padding:.9rem 1.1rem;margin-bottom:.9rem}
+.eqh{font-weight:500;font-size:13px;margin-bottom:.35rem}
+.eqb{font-size:12px;color:#555;line-height:1.6}
+.eqr{display:inline-block;margin-top:.4rem;font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px}
+.er-ok{background:#e8f5e9;color:#2e7d32}
+.er-w{background:#fff8e1;color:#e65100}
+.ii{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.05);align-items:flex-start}
+.ii:last-child{border-bottom:none}
+.inum{width:28px;height:28px;border-radius:50%;background:#1A1A0F;color:#7CB518;display:flex;align-items:center;justify-content:center;font-size:11px;font-family:var(--fm);flex-shrink:0;margin-top:1px}
+.ith{font-size:13px;font-weight:500;margin-bottom:2px}
+.itb{font-size:12px;color:#666;line-height:1.5}
+.si{padding:12px 0;border-bottom:1px solid rgba(0,0,0,.05);display:flex;gap:10px;align-items:flex-start}
+.si:last-child{border-bottom:none}
+.stag{font-size:10px;font-weight:500;padding:2px 8px;border-radius:20px;flex-shrink:0;margin-top:2px;font-family:var(--fm);white-space:nowrap}
+.tl{background:#E3F2FD;color:#1565C0}.tf{background:#E8F5E9;color:#2E7D32}
+.tm{background:#FFF8E1;color:#E65100}.tw{background:#E0F2F1;color:#00695C}
+.ts{background:#EDE7F6;color:#4527A0}
+.stit{font-size:13px;font-weight:500;margin-bottom:3px}
+.ssave{display:inline-block;background:rgba(124,181,24,0.15);color:#2D5016;font-size:11px;font-weight:500;padding:2px 7px;border-radius:20px;margin-left:5px;font-family:var(--fm)}
+.sdesc{font-size:12px;color:#666;line-height:1.5}
+.vb{border-radius:var(--rs);padding:10px 14px;font-size:13px;line-height:1.55;margin-bottom:1.1rem}
+.vb-ok{background:#e8f5e9;color:#1b5e20;border-left:3px solid #4caf50}
+.vb-w{background:#fff8e1;color:#e65100;border-left:3px solid #ff9800}
+.vb-b{background:#ffebee;color:#b71c1c;border-left:3px solid #ef5350}
+.chw{position:relative;width:100%;height:250px;margin-top:10px}
+.chtall{position:relative;width:100%;height:310px;margin-top:10px}
+.bstk{height:18px;display:flex;border-radius:4px;overflow:hidden;margin:6px 0 10px}
+.legflex{display:flex;flex-wrap:wrap;gap:8px}
+.lgi{display:flex;align-items:center;gap:4px;font-size:11px;color:#666}
+.lgd{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+
+/* ABOUT */
+#about{background:var(--cream);padding-bottom:3rem}
+.ahero{background:#1A1A0F;padding:4rem 1.5rem 3rem;text-align:center}
+.ahero h1{font-family:var(--fh);font-size:2.4rem;color:#fff;margin-bottom:.75rem}
+.ahero p{color:#888;max-width:560px;margin:0 auto;line-height:1.7;font-size:.95rem}
+.abody{max-width:880px;margin:0 auto;padding:2.5rem 1.5rem}
+.asec{margin-bottom:2.25rem}
+.asec h2{font-family:var(--fh);font-size:1.5rem;margin-bottom:.75rem}
+.asec p{color:#555;line-height:1.75;font-size:14px}
+.agrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:1.25rem}
+@media(max-width:580px){.agrid{grid-template-columns:1fr}}
+.acard{background:#fff;border-radius:var(--r);padding:1.3rem;border:1px solid rgba(45,80,22,.1)}
+.acard .ai{font-size:1.8rem;margin-bottom:.6rem}
+.acard h3{font-family:var(--fh);font-size:1rem;margin-bottom:.4rem}
+.acard p{font-size:12px;color:#666;line-height:1.6}
+.scht{width:100%;border-collapse:collapse;font-size:13px;margin-top:.75rem}
+.scht th{background:#1A1A0F;color:#fff;padding:9px 12px;text-align:left;font-weight:500;font-family:var(--fm);font-size:10px;letter-spacing:1px}
+.scht td{padding:9px 12px;border-bottom:1px solid rgba(0,0,0,.06)}
+.scht tr:hover td{background:rgba(124,181,24,.04)}
+footer{background:#1A1A0F;color:#555;text-align:center;padding:1.5rem;font-size:11px;font-family:var(--fm)}
+footer span{color:#7CB518}
+
+@media(max-width:500px){.navlinks .navbtn:not(.cta){display:none}}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="topnav">
+  <div class="logo" onclick="go('home')">Krishi<b>Niti</b></div>
+  <div class="navlinks">
+    <button class="navbtn active" id="nb-home" onclick="go('home')">Home</button>
+    <button class="navbtn" id="nb-crops" onclick="go('crops')">Crops</button>
+    <button class="navbtn" id="nb-about" onclick="go('about')">About</button>
+    <button class="navbtn cta" onclick="go('crops')">Explore Data ↗</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page on">
+  <div class="hbg"></div>
+  <div class="hcontent">
+    <div class="eyebrow">India Crop Economics · CACP 2024–25</div>
+    <h1 class="htitle">Where <em>science</em><br>meets the <em>field</em></h1>
+    <p class="hsub">Optimum input & output analysis for 21 Indian crops using MC = MR and MVP = MIC principles — grounded in official CACP cost of cultivation data.</p>
+    <div class="pills">
+      <span class="pill">Cereals</span><span class="pill">Pulses</span><span class="pill">Oilseeds</span><span class="pill">Fibre Crops</span><span class="pill">21 Crops</span><span class="pill">CACP Data</span>
+    </div>
+    <div class="hbtns">
+      <button class="btn btn-g" onclick="go('crops')">Explore All Crops</button>
+      <button class="btn btn-o" onclick="go('about')">Learn the Method</button>
+    </div>
+    <div class="hstats">
+      <div class="hstat"><div class="hsnum">21</div><div class="hslbl">Crops</div></div>
+      <div class="hstat"><div class="hsnum">4</div><div class="hslbl">Categories</div></div>
+      <div class="hstat"><div class="hsnum">MC=MR</div><div class="hslbl">Output Optimum</div></div>
+      <div class="hstat"><div class="hsnum">MVP=MIC</div><div class="hslbl">Input Optimum</div></div>
+    </div>
+  </div>
+  <svg class="field-svg" viewBox="0 0 1440 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg" style="height:160px">
+    <path d="M0,130 Q80,100 160,125 Q240,150 320,115 Q400,80 480,110 Q560,140 640,108 Q720,76 800,108 Q880,140 960,115 Q1040,90 1120,122 Q1200,154 1280,128 Q1360,102 1440,130 L1440,160 L0,160Z" fill="rgba(124,181,24,0.18)"/>
+    <path d="M0,148 Q100,132 200,146 Q300,160 400,142 Q500,124 600,148 Q700,172 800,150 Q900,128 1000,150 Q1100,172 1200,152 Q1300,132 1440,152 L1440,160 L0,160Z" fill="rgba(45,80,22,0.4)"/>
+    <g fill="rgba(124,181,24,0.45)">
+      <rect x="80" y="100" width="3" height="48" rx="1"/><rect x="75" y="96" width="12" height="9" rx="4"/>
+      <rect x="200" y="92" width="3" height="56" rx="1"/><rect x="195" y="88" width="13" height="9" rx="4"/>
+      <rect x="340" y="98" width="3" height="50" rx="1"/><rect x="335" y="94" width="12" height="9" rx="4"/>
+      <rect x="480" y="85" width="3" height="63" rx="1"/><rect x="475" y="81" width="13" height="10" rx="5"/>
+      <rect x="620" y="90" width="3" height="58" rx="1"/><rect x="615" y="86" width="12" height="9" rx="4"/>
+      <rect x="760" y="82" width="3" height="66" rx="1"/><rect x="755" y="78" width="14" height="10" rx="5"/>
+      <rect x="900" y="88" width="3" height="60" rx="1"/><rect x="895" y="84" width="12" height="9" rx="4"/>
+      <rect x="1040" y="94" width="3" height="54" rx="1"/><rect x="1035" y="90" width="13" height="9" rx="4"/>
+      <rect x="1180" y="86" width="3" height="62" rx="1"/><rect x="1175" y="82" width="12" height="10" rx="5"/>
+      <rect x="1360" y="92" width="3" height="56" rx="1"/><rect x="1355" y="88" width="13" height="9" rx="4"/>
+    </g>
+  </svg>
+</div>
+
+<!-- CROPS -->
+<div id="crops" class="page">
+  <div class="page-head">
+    <h1>Crop Explorer</h1>
+    <p>Click any crop card to view full MC = MR, MVP = MIC analysis, farmer inferences, and cost-reduction advisory.</p>
+  </div>
+  <div class="crops-wrap">
+    <div class="catnav">
+      <button class="catbtn on" onclick="filterCat('all',this)">All Crops</button>
+      <button class="catbtn" onclick="filterCat('cereals',this)">🌾 Cereals</button>
+      <button class="catbtn" onclick="filterCat('pulses',this)">🫘 Pulses</button>
+      <button class="catbtn" onclick="filterCat('oilseeds',this)">🌻 Oilseeds</button>
+      <button class="catbtn" onclick="filterCat('fibre',this)">☁️ Fibre Crops</button>
+    </div>
+    <div class="cgrid" id="cgrid"></div>
+  </div>
+</div>
+
+<!-- DETAIL -->
+<div id="detail" class="page">
+  <div class="dhead">
+    <div class="dhead-glow"></div>
+    <div class="dhead-inner">
+      <button class="backbtn" onclick="go('crops')">← Back to all crops</button>
+      <div class="drow">
+        <div class="dleft">
+          <div class="dicon" id="d-ico"></div>
+          <div class="dseasontag" id="d-sea"></div>
+          <div class="dname" id="d-nam"></div>
+          <div class="dsci" id="d-sci"></div>
+        </div>
+        <div class="dkpis" id="d-kpi"></div>
+      </div>
+    </div>
+  </div>
+  <div class="dbody">
+    <div class="dtabs">
+      <button class="dtab on" onclick="showTab('costs',this)">Cost Structure</button>
+      <button class="dtab" onclick="showTab('mcmr',this)">MC = MR</button>
+      <button class="dtab" onclick="showTab('mvpmic',this)">MVP = MIC</button>
+      <button class="dtab" onclick="showTab('infer',this)">Farmer Inference</button>
+      <button class="dtab" onclick="showTab('reduce',this)">Cost Reduction</button>
+    </div>
+    <div id="p-costs" class="dpanel on"></div>
+    <div id="p-mcmr" class="dpanel"></div>
+    <div id="p-mvpmic" class="dpanel"></div>
+    <div id="p-infer" class="dpanel"></div>
+    <div id="p-reduce" class="dpanel"></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="page">
+  <div class="ahero">
+    <h1>About KrishiNiti</h1>
+    <p>A resource for agricultural economists, students, extension workers and policymakers to understand the economic optimum for Indian crop production using official CACP data.</p>
+  </div>
+  <div class="abody">
+    <div class="asec">
+      <h2>The Economic Framework</h2>
+      <p>KrishiNiti applies two fundamental conditions of agricultural production economics — <strong>MC = MR</strong> (output optimum) and <strong>MVP = MIC</strong> (input optimum) — to Government of India cost-of-cultivation data published by the Commission for Agricultural Costs & Prices (CACP) for 2024-25.</p>
+    </div>
+    <div class="agrid">
+      <div class="acard"><div class="ai">⚖️</div><h3>MC = MR</h3><p>Output is optimal when Marginal Cost equals Marginal Revenue (MSP). Producing below this leaves profit uncaptured; beyond it, costs exceed returns.</p></div>
+      <div class="acard"><div class="ai">🌱</div><h3>MVP = MIC</h3><p>Input use is optimal when Marginal Value Product (MSP × MPP) equals the Marginal Input Cost. Excess input yields diminishing returns below cost.</p></div>
+      <div class="acard"><div class="ai">📊</div><h3>Cost Concepts</h3><p><strong>A2</strong> = paid-out costs. <strong>A2+FL</strong> = A2 + imputed family labour. <strong>C2</strong> = comprehensive cost incl. land rent. MSP ≥ 1.5× A2+FL.</p></div>
+    </div>
+    <div class="asec" style="margin-top:2rem">
+      <h2>Data Source</h2>
+      <p>All cost and yield data are sourced from official CACP projections for KMS 2024-25 and RMS 2024-25. MSPs were approved by the Cabinet Committee on Economic Affairs (CCEA), Government of India. Visit <strong>cacp.da.gov.in</strong> for original reports.</p>
+    </div>
+    <div class="asec">
+      <h2>Government Schemes for Farmers</h2>
+      <table class="scht">
+        <tr><th>Scheme</th><th>Benefit</th><th>For</th></tr>
+        <tr><td>PM-KISAN</td><td>₹6,000/year income support</td><td>All farmers</td></tr>
+        <tr><td>PMKSY-MI</td><td>45–55% subsidy on drip/sprinkler</td><td>Micro-irrigation</td></tr>
+        <tr><td>SMAM</td><td>50% subsidy on farm machinery</td><td>Machinery buyers</td></tr>
+        <tr><td>NFSM</td><td>Seed & input support</td><td>Pulse & oilseed growers</td></tr>
+        <tr><td>Soil Health Card</td><td>Free soil testing & advisory</td><td>All farmers</td></tr>
+        <tr><td>e-NAM</td><td>Online price discovery</td><td>Produce sellers</td></tr>
+        <tr><td>PM-AASHA</td><td>MSP procurement via NAFED/NCCF</td><td>Price assurance</td></tr>
+        <tr><td>RKVY FPO Grant</td><td>₹15 lakh CHC machinery grant</td><td>Farmer producer orgs</td></tr>
+      </table>
+    </div>
+  </div>
+  <footer>Built with CACP 2024-25 official data &nbsp;|&nbsp; <span>KrishiNiti</span> — India Crop Economics Platform</footer>
+</div>
+
+<script>
+/* ══════════ DATA ══════════ */
+var CROPS=[
+  {id:'paddy',name:'Paddy',sci:'Oryza sativa',icon:'🌾',cat:'cereals',season:'Kharif',yieldQ:43.73,A2:1189,AFL:1533,C2:2008,msp:2300,lP:26,fP:13,mP:22,wP:12,sP:7},
+  {id:'maize',name:'Maize',sci:'Zea mays',icon:'🌽',cat:'cereals',season:'Kharif',yieldQ:38.02,A2:1135,AFL:1447,C2:1863,msp:2225,lP:24,fP:15,mP:20,wP:14,sP:8},
+  {id:'wheat',name:'Wheat',sci:'Triticum aestivum',icon:'🌾',cat:'cereals',season:'Rabi',yieldQ:46.5,A2:1050,AFL:1210,C2:1652,msp:2275,lP:22,fP:18,mP:24,wP:13,sP:9},
+  {id:'bajra',name:'Bajra',sci:'Pennisetum glaucum',icon:'🌿',cat:'cereals',season:'Kharif',yieldQ:16.59,A2:903,AFL:1485,C2:1936,msp:2625,lP:28,fP:10,mP:14,wP:8,sP:10},
+  {id:'jowar',name:'Jowar',sci:'Sorghum bicolor',icon:'🌿',cat:'cereals',season:'Kharif',yieldQ:13.56,A2:1679,AFL:2247,C2:2958,msp:3371,lP:30,fP:9,mP:12,wP:6,sP:8},
+  {id:'ragi',name:'Ragi',sci:'Eleusine coracana',icon:'🌿',cat:'cereals',season:'Kharif',yieldQ:18.04,A2:2062,AFL:2860,C2:3465,msp:4290,lP:32,fP:8,mP:10,wP:5,sP:9},
+  {id:'tur',name:'Tur / Arhar',sci:'Cajanus cajan',icon:'🫘',cat:'pulses',season:'Kharif',yieldQ:10.81,A2:3677,AFL:4761,C2:6504,msp:7550,lP:32,fP:8,mP:10,wP:5,sP:10},
+  {id:'urad',name:'Urad',sci:'Vigna mungo',icon:'🫘',cat:'pulses',season:'Kharif',yieldQ:6.06,A2:3781,AFL:4883,C2:6496,msp:7400,lP:34,fP:7,mP:9,wP:4,sP:11},
+  {id:'moong',name:'Moong',sci:'Vigna radiata',icon:'🫘',cat:'pulses',season:'Kharif',yieldQ:5.18,A2:3536,AFL:5788,C2:7304,msp:8682,lP:36,fP:6,mP:8,wP:5,sP:12},
+  {id:'gram',name:'Gram / Chana',sci:'Cicer arietinum',icon:'🫘',cat:'pulses',season:'Rabi',yieldQ:11.2,A2:2840,AFL:3380,C2:4547,msp:5440,lP:28,fP:9,mP:13,wP:6,sP:10},
+  {id:'lentil',name:'Masur / Lentil',sci:'Lens culinaris',icon:'🫘',cat:'pulses',season:'Rabi',yieldQ:10.5,A2:2980,AFL:3620,C2:4890,msp:6425,lP:26,fP:11,mP:15,wP:7,sP:9},
+  {id:'groundnut',name:'Groundnut',sci:'Arachis hypogaea',icon:'🥜',cat:'oilseeds',season:'Kharif',yieldQ:16.17,A2:3793,AFL:4522,C2:5664,msp:6783,lP:30,fP:10,mP:14,wP:10,sP:12},
+  {id:'soybean',name:'Soybean',sci:'Glycine max',icon:'🌱',cat:'oilseeds',season:'Kharif',yieldQ:12.15,A2:2829,AFL:3261,C2:4291,msp:4892,lP:28,fP:12,mP:16,wP:8,sP:11},
+  {id:'sunflower',name:'Sunflower',sci:'Helianthus annuus',icon:'🌻',cat:'oilseeds',season:'Kharif',yieldQ:8.04,A2:4036,AFL:4853,C2:6594,msp:7280,lP:32,fP:11,mP:13,wP:9,sP:10},
+  {id:'sesamum',name:'Sesamum',sci:'Sesamum indicum',icon:'🌿',cat:'oilseeds',season:'Kharif',yieldQ:5.02,A2:3611,AFL:6178,C2:8152,msp:9267,lP:38,fP:7,mP:8,wP:4,sP:9},
+  {id:'mustard',name:'Mustard',sci:'Brassica juncea',icon:'🌼',cat:'oilseeds',season:'Rabi',yieldQ:15.8,A2:2570,AFL:2990,C2:4068,msp:5650,lP:24,fP:16,mP:18,wP:11,sP:10},
+  {id:'safflower',name:'Safflower',sci:'Carthamus tinctorius',icon:'🌸',cat:'oilseeds',season:'Rabi',yieldQ:7.5,A2:2810,AFL:3580,C2:5414,msp:5800,lP:26,fP:10,mP:12,wP:7,sP:8},
+  {id:'nigerseed',name:'Nigerseed',sci:'Guizotia abyssinica',icon:'🌿',cat:'oilseeds',season:'Kharif',yieldQ:3.72,A2:1888,AFL:5811,C2:7342,msp:8717,lP:40,fP:6,mP:7,wP:3,sP:8},
+  {id:'cotton_m',name:'Cotton (Medium)',sci:'Gossypium hirsutum',icon:'☁️',cat:'fibre',season:'Kharif',yieldQ:15.29,A2:3845,AFL:4747,C2:6230,msp:7121,lP:28,fP:14,mP:16,wP:14,sP:8},
+  {id:'cotton_l',name:'Cotton (Long)',sci:'Gossypium barbadense',icon:'☁️',cat:'fibre',season:'Kharif',yieldQ:15.29,A2:3845,AFL:4747,C2:6230,msp:7521,lP:28,fP:14,mP:16,wP:14,sP:8},
+  {id:'jute',name:'Jute',sci:'Corchorus olitorius',icon:'🌿',cat:'fibre',season:'Kharif',yieldQ:20.8,A2:1420,AFL:2180,C2:3050,msp:5335,lP:35,fP:9,mP:8,wP:12,sP:7},
+];
+
+var STRATS={
+  labour:[
+    {t:'Custom Hiring Centres (CHCs) for mechanised harvesting',s:'15–25% labour cost',d:'State CHCs under SMAM scheme rent combine harvesters and reaper-binders. Cuts harvest labour by 60–70%. Available in most districts via state agriculture dept portals.'},
+    {t:'SHG labour pooling — Shramadan exchange',s:'10–15% wage cost',d:'Organise with neighbouring farmers for exchange-labour during peak operations (transplanting, weeding). Common in Tamil Nadu and AP paddy cultivation.'},
+    {t:'Pre-emergent herbicides instead of manual weeding',s:'20–30% weeding cost',d:'Butachlor (paddy) or pendimethalin (pulses) replace 2–3 rounds of hand weeding. Cost ₹300–600/ha vs ₹1,500–2,500/ha for manual weeding.'},
+    {t:'Direct-Seeded Rice (DSR) for paddy',s:'₹3,000–5,000/ha',d:'Eliminates nursery preparation and transplanting labour — the two costliest operations. Promoted by ICAR; saves 25–35% water too.'},
+    {t:'System of Crop Intensification (SCI)',s:'12–18% total cost',d:'Single seedlings per hill with wider spacing reduces transplanting cost while increasing per-plant yield. Applicable to Ragi, Jowar, some pulses.'},
+  ],
+  fertiliser:[
+    {t:'Soil Health Card–based fertiliser dosing',s:'20–30% fertiliser cost',d:'Apply only as recommended by Soil Health Card (free from KVKs). Over-application of urea (common by 30–40%) raises cost without yield benefit — MVP falls below MIC.'},
+    {t:'IFFCO Nano Urea & Nano DAP',s:'25–50% on N & P cost',d:'500 ml nano urea bottle (₹240) replaces 1 bag conventional urea (₹266). Foliar spray gives 80%+ efficiency vs 35–40% for soil-applied urea. Approved by GoI.'},
+    {t:'Biofertilisers — Rhizobium, PSB, Azospirillum',s:'₹500–1,200/ha',d:'Seed treatment reduces N and P requirement by 20–25%. Cost ₹50–100/ha vs ₹600–1,000/ha for equivalent chemical fertiliser. Essential for pulses.'},
+    {t:'Integrated Nutrient Management (INM)',s:'15–20% fertiliser cost',d:'4–5 t FYM/ha before sowing reduces inorganic fertiliser need by 30–40 kg NPK. Free if farmer has livestock; reduces long-term soil degradation.'},
+    {t:'Fertigation through drip irrigation',s:'30–40% fertiliser cost',d:'Delivering fertiliser through drip lines increases use-efficiency to 90%+, allowing 30–40% dose reduction. Subsidy under PM-KISAN and PMKSY.'},
+  ],
+  machinery:[
+    {t:'FPO-level machinery pooling',s:'40–60% hire cost',d:'Farmer Producer Organisations can collectively own or lease tractors and threshers. GoI provides ₹15 lakh subsidy for FPO-owned CHCs under RKVY.'},
+    {t:'Zero-tillage or minimum tillage (Rabi crops)',s:'₹2,000–3,500/ha',d:'Zero-till drills allow direct sowing into standing paddy stubble, saving 2–3 tillage operations. Promoted in Punjab, Haryana, UP under CIMMYT programs.'},
+    {t:'Drum seeder for paddy',s:'₹1,500–2,500/ha',d:'Drum seeder (₹3,500–5,000, reusable) covers 1 ha/day with 1 operator vs 20–30 labourers for transplanting. CHCs offer rental at ₹150–300/ha.'},
+    {t:'Power weeder for inter-row cultivation',s:'₹800–1,500/ha',d:'Power weeder (₹25,000–45,000, 50% subsidised under SMAM) does in 4 hours what 8 labourers do in a day. Payback in 2–3 seasons.'},
+  ],
+  water:[
+    {t:'Drip & sprinkler irrigation (PMKSY-MI)',s:'30–50% irrigation cost',d:'Micro-irrigation reduces water use by 40–60% and pumping cost proportionally. Central subsidy 55% (small/marginal), 45% (others) under PMKSY-MI.'},
+    {t:'Tensiometer / weather-based irrigation scheduling',s:'20–30% water & energy',d:'ICAR/KVK SMS advisories help irrigate only when crops actually need water. Avoids 2–3 unnecessary irrigations, saving ₹800–1,500/ha in diesel/electricity.'},
+    {t:'Alternate Wetting and Drying (AWD) for paddy',s:'₹1,200–2,000/ha',d:'Reduces paddy irrigation frequency by 30–40% without yield loss. Promoted by IRRI in Tamil Nadu and Odisha. Also reduces methane emissions.'},
+  ],
+  seed:[
+    {t:'Government-certified seed at subsidised rate (NSC)',s:'30–50% on seed cost',d:'National Seeds Corporation and state agencies supply certified seeds at 30–50% below private market. Register at KVK or agriculture extension office.'},
+    {t:'Seed Village Programme — on-farm seed production',s:'60–70% next season',d:'Farmers multiply quality seed on-farm for self-use and sale under NFSM. Saves full commercial seed cost in subsequent seasons. Valuable for pulses and millets.'},
+    {t:'ICAR/SAU-recommended HYV varieties',s:'15–25% via higher yield',d:'Zone-appropriate varieties give 10–20% higher yield with identical inputs — reducing cost per quintal by 12–18%. Consult KVK or Meri Fasal Mera Byora portal.'},
+  ],
+};
+
+/* ══ HELPERS ══ */
+function N(n){return Math.round(n).toLocaleString('en-IN');}
+function pp(c){return(((c.msp-c.C2)/c.C2)*100).toFixed(1);}
+function ph(c){return Math.round((c.msp-c.C2)*c.yieldQ);}
+function topInp(c){
+  return[
+    {k:'labour',l:'Labour',p:c.lP,col:'#1976D2'},
+    {k:'fertiliser',l:'Fertiliser',p:c.fP,col:'#388E3C'},
+    {k:'machinery',l:'Machinery',p:c.mP,col:'#F57C00'},
+    {k:'water',l:'Irrigation',p:c.wP,col:'#00897B'},
+    {k:'seed',l:'Seeds',p:c.sP,col:'#7B1FA2'},
+    {k:'other',l:'Others',p:Math.max(0,100-c.lP-c.fP-c.mP-c.wP-c.sP),col:'#78909C'},
+  ].sort(function(a,b){return b.p-a.p;});
+}
+
+/* ══ NAVIGATION ══ */
+function go(pid){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('on');});
+  document.getElementById(pid).classList.add('on');
+  document.querySelectorAll('.navbtn:not(.cta)').forEach(function(b){b.classList.remove('active');});
+  var nb=document.getElementById('nb-'+pid);
+  if(nb) nb.classList.add('active');
+  else document.getElementById('nb-crops').classList.add('active');
+  window.scrollTo(0,0);
+}
+
+/* ══ CROP GRID ══ */
+var activeCat='all';
+function filterCat(cat,btn){
+  activeCat=cat;
+  document.querySelectorAll('.catbtn').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');
+  buildGrid();
+}
+function buildGrid(){
+  var g=document.getElementById('cgrid');
+  g.innerHTML='';
+  var list=activeCat==='all'?CROPS:CROPS.filter(function(c){return c.cat===activeCat;});
+  list.forEach(function(c,i){
+    var pct=parseFloat(pp(c));
+    var profit=ph(c);
+    var bcls=pct>15?'bg-ok':pct>0?'bg-warn':'bg-bad';
+    var div=document.createElement('div');
+    div.className='ccard';
+    div.innerHTML='<div class="cicon">'+c.icon+'</div>'
+      +'<div class="cseason">'+c.cat+' &middot; '+c.season+'</div>'
+      +'<div class="cname">'+c.name+'</div>'
+      +'<div class="cmini">'
+      +'<div class="crow"><span class="clbl">Optimal yield</span><span class="cval">'+c.yieldQ+' q/ha</span></div>'
+      +'<div class="crow"><span class="clbl">MSP</span><span class="cval">&#8377;'+N(c.msp)+'/q</span></div>'
+      +'<div class="crow"><span class="clbl">C2 cost</span><span class="cval">&#8377;'+N(c.C2)+'/q</span></div>'
+      +'<div class="crow"><span class="clbl">Net profit/ha</span><span class="cval" style="color:'+(profit>=0?'#2e7d32':'#c62828')+'">&#8377;'+N(Math.abs(profit))+'</span></div>'
+      +'</div>'
+      +'<span class="cbadge '+bcls+'">'+(pct>0?'+':'')+pct+'% over C2</span>';
+    div.onclick=function(){openCrop(c.id);};
+    g.appendChild(div);
+  });
+}
+buildGrid();
+
+/* ══ DETAIL ══ */
+var chartReg={};
+function destroyCharts(){
+  Object.keys(chartReg).forEach(function(k){
+    try{chartReg[k].destroy();}catch(e){}
+  });
+  chartReg={};
+}
+
+function openCrop(id){
+  var c=null;
+  for(var i=0;i<CROPS.length;i++){if(CROPS[i].id===id){c=CROPS[i];break;}}
+  if(!c)return;
+  destroyCharts();
+  go('detail');
+
+  document.getElementById('d-ico').textContent=c.icon;
+  document.getElementById('d-sea').textContent=c.cat.charAt(0).toUpperCase()+c.cat.slice(1)+' · '+c.season;
+  document.getElementById('d-nam').textContent=c.name;
+  document.getElementById('d-sci').textContent=c.sci;
+
+  var profit=ph(c);var pct=pp(c);
+  document.getElementById('d-kpi').innerHTML=
+    '<div class="dkpi"><div class="dkpiv">'+c.yieldQ+'</div><div class="dkpil">q/ha optimal yield</div></div>'
+    +'<div class="dkpi"><div class="dkpiv">&#8377;'+N(c.msp)+'</div><div class="dkpil">MSP / quintal</div></div>'
+    +'<div class="dkpi"><div class="dkpiv">'+(parseFloat(pct)>0?'+':'')+pct+'%</div><div class="dkpil">over C2 cost</div></div>'
+    +'<div class="dkpi"><div class="dkpiv" style="color:'+(profit>=0?'#7CB518':'#ef5350')+'">&#8377;'+N(Math.abs(profit))+'</div><div class="dkpil">'+(profit>=0?'profit':'loss')+' per hectare</div></div>';
+
+  // reset tabs
+  document.querySelectorAll('.dtab').forEach(function(t,i){t.classList.toggle('on',i===0);});
+  document.querySelectorAll('.dpanel').forEach(function(p,i){p.classList.toggle('on',i===0);});
+
+  buildCosts(c);
+  buildMcMr(c);
+  buildMvpMic(c);
+  buildInfer(c);
+  buildReduce(c);
+
+  setTimeout(function(){drawCharts(c);},120);
+}
+
+function showTab(nm,btn){
+  document.querySelectorAll('.dtab').forEach(function(t){t.classList.remove('on');});
+  btn.classList.add('on');
+  document.querySelectorAll('.dpanel').forEach(function(p){p.classList.remove('on');});
+  document.getElementById('p-'+nm).classList.add('on');
+}
+
+/* COSTS */
+function buildCosts(c){
+  var lA=Math.round(c.A2*c.lP/100),fA=Math.round(c.A2*c.fP/100),mA=Math.round(c.A2*c.mP/100),wA=Math.round(c.A2*c.wP/100),sA=Math.round(c.A2*c.sP/100),oA=Math.max(0,c.A2-lA-fA-mA-wA-sA);
+  var inp=topInp(c);
+  var bar=inp.map(function(x){return '<div style="width:'+x.p+'%;background:'+x.col+';height:100%"></div>';}).join('');
+  var leg=inp.filter(function(x){return x.p>0;}).map(function(x){return '<span class="lgi"><span class="lgd" style="background:'+x.col+'"></span>'+x.l+' '+x.p+'%</span>';}).join('');
+
+  document.getElementById('p-costs').innerHTML=
+    '<div class="m4">'
+    +'<div class="mbox"><div class="mbl">A2 — Paid-out cost</div><div class="mbv">&#8377;'+N(c.A2)+'</div><div class="mbs">per quintal</div></div>'
+    +'<div class="mbox"><div class="mbl">A2+FL — Incl. family labour</div><div class="mbv">&#8377;'+N(c.AFL)+'</div><div class="mbs">per quintal</div></div>'
+    +'<div class="mbox"><div class="mbl">C2 — Comprehensive</div><div class="mbv">&#8377;'+N(c.C2)+'</div><div class="mbs">per quintal</div></div>'
+    +'<div class="mbox"><div class="mbl">MSP (MR proxy)</div><div class="mbv" style="color:#2D5016">&#8377;'+N(c.msp)+'</div><div class="mbs">per quintal</div></div>'
+    +'</div>'
+    +'<div class="dc"><div class="dct">A2 cost breakdown (&#8377;'+N(c.A2)+'/q)</div>'
+    +'<div class="bstk">'+bar+'</div>'
+    +'<div class="legflex">'+leg+'</div>'
+    +'<div class="chw"><canvas id="ch-cost" role="img" aria-label="Cost breakdown for '+c.name+'">Labour, Fertiliser, Machinery, Irrigation, Seeds breakdown.</canvas></div></div>'
+    +'<div class="dc"><div class="dct">Cost vs MSP (&#8377; per quintal)</div>'
+    +'<div class="chw"><canvas id="ch-comp" role="img" aria-label="Cost vs MSP for '+c.name+'">A2, AFL, C2 and MSP comparison.</canvas></div></div>'
+    +'<div class="dc"><div class="dct">Detailed cost breakdown table</div>'
+    +'<table class="ct"><tr><th>Component</th><th>&#8377;/Quintal</th><th>% of A2</th><th>&#8377;/Hectare</th></tr>'
+    +'<tr><td>Human Labour</td><td>&#8377;'+N(lA)+'</td><td>'+c.lP+'%</td><td>&#8377;'+N(lA*c.yieldQ)+'</td></tr>'
+    +'<tr><td>Fertilisers</td><td>&#8377;'+N(fA)+'</td><td>'+c.fP+'%</td><td>&#8377;'+N(fA*c.yieldQ)+'</td></tr>'
+    +'<tr><td>Machinery/Power</td><td>&#8377;'+N(mA)+'</td><td>'+c.mP+'%</td><td>&#8377;'+N(mA*c.yieldQ)+'</td></tr>'
+    +'<tr><td>Irrigation</td><td>&#8377;'+N(wA)+'</td><td>'+c.wP+'%</td><td>&#8377;'+N(wA*c.yieldQ)+'</td></tr>'
+    +'<tr><td>Seeds</td><td>&#8377;'+N(sA)+'</td><td>'+c.sP+'%</td><td>&#8377;'+N(sA*c.yieldQ)+'</td></tr>'
+    +'<tr><td>Other inputs</td><td>&#8377;'+N(oA)+'</td><td>'+(100-c.lP-c.fP-c.mP-c.wP-c.sP)+'%</td><td>&#8377;'+N(oA*c.yieldQ)+'</td></tr>'
+    +'<tr style="background:rgba(124,181,24,0.07);font-weight:500"><td>Total A2</td><td>&#8377;'+N(c.A2)+'</td><td>100%</td><td>&#8377;'+N(c.A2*c.yieldQ)+'</td></tr>'
+    +'<tr><td>Family Labour (FL)</td><td>&#8377;'+N(c.AFL-c.A2)+'</td><td>—</td><td>&#8377;'+N((c.AFL-c.A2)*c.yieldQ)+'</td></tr>'
+    +'<tr><td>Land rent & capital</td><td>&#8377;'+N(c.C2-c.AFL)+'</td><td>—</td><td>&#8377;'+N((c.C2-c.AFL)*c.yieldQ)+'</td></tr>'
+    +'<tr style="background:rgba(124,181,24,0.07);font-weight:500"><td>Total C2</td><td>&#8377;'+N(c.C2)+'</td><td>—</td><td>&#8377;'+N(c.C2*c.yieldQ)+'</td></tr>'
+    +'<tr style="color:#2D5016;font-weight:500"><td>MSP</td><td>&#8377;'+N(c.msp)+'</td><td>—</td><td>&#8377;'+N(c.msp*c.yieldQ)+'</td></tr>'
+    +'</table></div>';
+}
+
+/* MC=MR */
+function buildMcMr(c){
+  var ok=c.msp>c.A2;
+  var gap=c.msp-c.A2;
+  var gapha=Math.round(gap*c.yieldQ);
+  document.getElementById('p-mcmr').innerHTML=
+    '<div class="dc"><div class="dct">Output optimum — MC = MR condition</div>'
+    +'<div class="eq"><div class="eqh">Step 1 — Marginal Cost (MC) at optimal output</div>'
+    +'<div class="eqb">At CACP-projected yield of <strong>'+c.yieldQ+' q/ha</strong>, the paid-out cost (A2) is <strong>&#8377;'+N(c.A2)+'/quintal</strong>. This is the cost of producing the last quintal using variable inputs (seeds, fertiliser, labour, machinery). A2 serves as the MC proxy in the short run.</div></div>'
+    +'<div class="eq"><div class="eqh">Step 2 — Marginal Revenue (MR) from MSP</div>'
+    +'<div class="eqb">Indian farmers are price-takers. MR = Price = MSP = <strong>&#8377;'+N(c.msp)+'/quintal</strong>. The MSP is announced before sowing by CCEA and acts as the guaranteed floor price per quintal sold.</div></div>'
+    +'<div class="eq"><div class="eqh">Step 3 — Applying MC = MR</div>'
+    +'<div class="eqb">MC (A2) = &#8377;'+N(c.A2)+'/q &nbsp;|&nbsp; MR (MSP) = &#8377;'+N(c.msp)+'/q<br>'
+    +'Surplus per quintal (MR − MC) = <strong>&#8377;'+N(gap)+'/q</strong><br>'
+    +'Total surplus at optimal yield = <strong>&#8377;'+N(gapha)+'/ha</strong><br><br>'
+    +(ok?'Since MR (&#8377;'+N(c.msp)+') > MC (&#8377;'+N(c.A2)+'), producing at <strong>'+c.yieldQ+' q/ha is optimal and profitable</strong>. The &#8377;'+N(gap)+'/q surplus covers family labour and land rent.'
+       :'Since MR < MC, production at current MSP does not recover even the paid-out cost. Reduce variable inputs or lobby for MSP revision.')
+    +'<br><span class="eqr '+(ok?'er-ok':'er-w')+'">'+(ok?'MR > MC — Produce at '+c.yieldQ+' q/ha':'MR < MC — Reduce input use')+'</span></div></div>'
+    +'<div class="eq"><div class="eqh">Step 4 — What happens if yield deviates?</div>'
+    +'<div class="eqb"><strong>Below optimal:</strong> MC &lt; MR → farmer is leaving profit uncaptured. Add inputs up to optimal level.<br>'
+    +'<strong>Above optimal (diminishing returns):</strong> MC &gt; MR on extra units → net loss on those quintals. Stop at '+c.yieldQ+' q/ha.<br>'
+    +'<strong>Decision rule:</strong> Add inputs only if expected yield gain × &#8377;'+N(c.msp)+' > additional input cost.</div></div></div>'
+    +'<div class="dc"><div class="dct">Total Revenue vs Total Cost at varying yield levels</div>'
+    +'<div class="chtall"><canvas id="ch-mcmr" role="img" aria-label="Revenue vs Cost curve for '+c.name+'">Total revenue and cost curves.</canvas></div></div>';
+}
+
+/* MVP=MIC */
+function buildMvpMic(c){
+  var totA2ha=Math.round(c.A2*c.yieldQ);
+  var totAFLha=Math.round(c.AFL*c.yieldQ);
+  var mvpV=Math.round(c.msp*c.yieldQ/(totAFLha/1000));
+  var micV=Math.round(c.AFL*c.yieldQ/(totAFLha/1000));
+  var ok=mvpV>=micV;
+  document.getElementById('p-mvpmic').innerHTML=
+    '<div class="dc"><div class="dct">Input optimum — MVP = MIC condition</div>'
+    +'<div class="eq"><div class="eqh">Step 1 — Marginal Physical Product (MPP)</div>'
+    +'<div class="eqb">Composite A2 input of &#8377;'+N(totA2ha)+'/ha produces '+c.yieldQ+' q/ha. Average physical product per &#8377;1,000 = '+c.yieldQ+' ÷ '+(totAFLha/1000).toFixed(1)+' = <strong>'+(c.yieldQ/(totAFLha/1000)).toFixed(3)+' q per &#8377;1,000 input</strong>. At optimal level, CACP projections equate this to MPP at the margin.</div></div>'
+    +'<div class="eq"><div class="eqh">Step 2 — Marginal Value Product (MVP)</div>'
+    +'<div class="eqb">MVP = Output Price (MSP) × MPP = &#8377;'+N(c.msp)+' × ('+c.yieldQ+' ÷ '+(totAFLha/1000).toFixed(1)+') = <strong>&#8377;'+N(mvpV)+' per &#8377;1,000 of input</strong>. This is the rupee value of output gained by spending &#8377;1,000 more on inputs at the optimal level.</div></div>'
+    +'<div class="eq"><div class="eqh">Step 3 — Marginal Input Cost (MIC)</div>'
+    +'<div class="eqb">MIC includes opportunity cost of family labour (A2+FL basis). MIC = &#8377;'+N(c.AFL)+'/q × '+c.yieldQ+' q ÷ ('+N(totAFLha)+'/1000) = <strong>&#8377;'+N(micV)+' per &#8377;1,000 of input</strong>.</div></div>'
+    +'<div class="eq"><div class="eqh">Step 4 — Applying MVP = MIC</div>'
+    +'<div class="eqb">MVP = &#8377;'+N(mvpV)+' &nbsp;|&nbsp; MIC = &#8377;'+N(micV)+'<br><br>'
+    +(ok?'MVP (&#8377;'+N(mvpV)+') ≥ MIC (&#8377;'+N(micV)+') — input at <strong>&#8377;'+N(totA2ha)+'/ha is economically justified</strong>. Every &#8377;1,000 spent returns more than it costs. Beyond optimal yield, diminishing returns will push MVP below MIC.'
+       :'MVP (&#8377;'+N(mvpV)+') < MIC (&#8377;'+N(micV)+') — current input exceeds the optimum. Reduce inputs to where MVP = MIC.')
+    +'<br><span class="eqr '+(ok?'er-ok':'er-w')+'">'+(ok?'MVP ≥ MIC — Input level is optimal':'MVP < MIC — Reduce input use')+'</span></div></div>'
+    +'<div class="eq" style="border-left-color:#C9A84C"><div class="eqh">Optimal input summary for '+c.name+'</div>'
+    +'<div class="eqb">A2 input spend: <strong>&#8377;'+N(totA2ha)+'/ha</strong><br>'
+    +'A2+FL spend (incl. family labour): <strong>&#8377;'+N(totAFLha)+'/ha</strong><br>'
+    +'Target yield: <strong>'+c.yieldQ+' q/ha</strong><br>'
+    +'Gross revenue at MSP: <strong>&#8377;'+N(c.msp*c.yieldQ)+'/ha</strong><br>'
+    +'Net profit over C2: <strong style="color:'+(ph(c)>=0?'#2D5016':'#c62828')+'">&#8377;'+N(ph(c))+'/ha</strong></div></div></div>'
+    +'<div class="dc"><div class="dct">MVP vs MIC — Diminishing returns curve</div>'
+    +'<div class="chtall"><canvas id="ch-mvp" role="img" aria-label="MVP vs MIC curve for '+c.name+'">MVP and MIC at different input levels.</canvas></div></div>';
+}
+
+/* INFERENCE */
+function buildInfer(c){
+  var pct=parseFloat(pp(c));
+  var profit=ph(c);
+  var top=topInp(c)[0];
+  var topSave=Math.round(c.A2*top.p/100*0.2*c.yieldQ);
+  var vcls=pct>15?'vb-ok':pct>0?'vb-w':'vb-b';
+  var vtxt=pct>15?'Highly profitable. At optimal yield of '+c.yieldQ+' q/ha, farmer earns &#8377;'+N(profit)+'/ha net over full C2 cost ('+pct+'% margin). Maintain input levels at A2 = &#8377;'+N(c.A2)+'/q and avoid over-application beyond this yield.'
+    :pct>0?'Marginally profitable ('+pct+'% over C2). Farmer earns &#8377;'+N(profit)+'/ha. Any input cost increase or yield shortfall can push into loss. Immediate priority: reduce the top input cost.'
+    :'Loss-making over comprehensive C2 cost. Farmer incurs &#8377;'+N(Math.abs(profit))+'/ha loss at current MSP. Focus on reducing A2+FL costs and advocate for MSP revision through farmer organisations.';
+  document.getElementById('p-infer').innerHTML=
+    '<div class="'+vcls+' vb">'+vtxt+'</div>'
+    +'<div class="dc"><div class="dct">Practical inferences for '+c.name+' farmers</div>'
+    +inf('A','Target the CACP-projected yield of '+c.yieldQ+' q/ha — this is the MC = MR equilibrium','At this yield, every additional rupee spent on variable inputs returns exactly the MSP revenue. Producing below this leaves &#8377;'+N(c.msp-c.A2)+'/q × missed quintals of profit uncaptured. Beyond this with diminishing returns, MC exceeds MR = &#8377;'+N(c.msp)+'.')
+    +inf('B','Spend no more than &#8377;'+N(Math.round(c.A2*c.yieldQ))+'/ha on variable inputs (A2)','Beyond this level, each additional &#8377;1,000 of input yields MVP below MIC — the value of extra output is less than what was spent. Soil testing and KVK crop nutrient schedules help stay within this boundary.')
+    +inf('C',top.l+' is the single largest cost driver — '+top.p+'% of A2 (&#8377;'+N(Math.round(c.A2*top.p/100))+'/q)','A 20% reduction in '+top.l.toLowerCase()+' cost alone saves &#8377;'+N(Math.round(c.A2*top.p/100*0.2))+'/q — equivalent to &#8377;'+N(topSave)+'/ha. This single change can lift net profit by 10–18%. See Cost Reduction tab for targeted strategies.')
+    +inf('D','The C2 − A2+FL gap (&#8377;'+N(c.C2-c.AFL)+'/q) is imputed land rent — offset with dual-cropping','Farmers who own their land can reduce effective C2 cost by inter-cropping legumes between rows (adds &#8377;3,000–8,000/ha), post-harvest vegetable cultivation, or leasing machinery between seasons.')
+    +inf('E','Register with e-NAM for price discovery above MSP when markets are favourable','MSP is a floor price. Farmers who can store produce 4–8 weeks post-harvest often realise 8–15% above MSP in the secondary market. Warehouse receipt financing (NABARD) allows borrowing against stored produce without distress sale.')
+    +inf('F','MVP = MIC confirms: further input increase beyond '+c.yieldQ+' q/ha is uneconomical','At the optimal yield, MVP ≈ MIC. Pushing yield higher through excess fertiliser or irrigation will drop MVP below MIC — returns diminish while costs stay fixed, shrinking profit.')
+    +'</div>'
+    +'<div class="dc"><div class="dct">Quick decision framework</div>'
+    +'<table class="ct"><tr><th>Situation</th><th>Action</th><th>Reason</th></tr>'
+    +'<tr><td>Yield below '+c.yieldQ+' q/ha</td><td>Increase variable inputs</td><td>MC &lt; MR — more inputs raise profit</td></tr>'
+    +'<tr><td>Yield at '+c.yieldQ+' q/ha</td><td>Maintain current inputs</td><td>MC ≈ MR — optimal equilibrium</td></tr>'
+    +'<tr><td>Yield above '+c.yieldQ+' q/ha (with extra cost)</td><td>Stop adding inputs</td><td>MC &gt; MR — extra units lose money</td></tr>'
+    +'<tr><td>Input cost rises (e.g. urea price up)</td><td>Reduce fertiliser to soil card dose</td><td>MIC rises → new MVP = MIC at lower input</td></tr>'
+    +'<tr><td>Market price &gt; MSP</td><td>Sell on e-NAM / private market</td><td>Higher MR shifts optimal output up</td></tr>'
+    +'</table></div>';
+}
+function inf(num,title,body){
+  return '<div class="ii"><div class="inum">'+num+'</div><div><div class="ith">'+title+'</div><div class="itb">'+body+'</div></div></div>';
+}
+
+/* REDUCE */
+function buildReduce(c){
+  var inp=topInp(c).filter(function(x){return x.k!=='other';}).slice(0,3);
+  var tcls={labour:'tl',fertiliser:'tf',machinery:'tm',water:'tw',seed:'ts'};
+  var html='';
+  inp.forEach(function(i){
+    var strats=STRATS[i.k]||[];
+    var amt=Math.round(c.A2*i.p/100);
+    html+='<div class="dc"><div class="dct">'+i.l+' — &#8377;'+N(amt)+'/q ('+i.p+'% of A2) — reduction strategies</div>';
+    strats.forEach(function(s){
+      html+='<div class="si"><span class="stag '+(tcls[i.k]||'tl')+'">'+i.l+'</span>'
+        +'<div><div class="stit">'+s.t+' <span class="ssave">'+s.s+'</span></div>'
+        +'<div class="sdesc">'+s.d+'</div></div></div>';
+    });
+    html+='</div>';
+  });
+  html+='<div class="dc"><div class="dct">Government schemes to leverage for '+c.name+'</div>'
+    +'<table class="ct"><tr><th>Scheme</th><th>Benefit</th><th>Relevant for</th></tr>'
+    +'<tr><td>PM-KISAN</td><td>&#8377;6,000/year income support</td><td>All farmers</td></tr>'
+    +'<tr><td>PMKSY-MI</td><td>45–55% drip/sprinkler subsidy</td><td>Irrigation cost</td></tr>'
+    +'<tr><td>SMAM</td><td>50% farm machinery subsidy</td><td>Machinery cost</td></tr>'
+    +'<tr><td>NFSM</td><td>Seed & input support</td><td>Pulses & oilseeds</td></tr>'
+    +'<tr><td>Soil Health Card</td><td>Free soil testing & recommendation</td><td>Fertiliser cost</td></tr>'
+    +'<tr><td>e-NAM</td><td>Online price discovery & trade</td><td>Revenue maximisation</td></tr>'
+    +'<tr><td>PM-AASHA</td><td>MSP procurement via NAFED/NCCF</td><td>Price assurance</td></tr>'
+    +'<tr><td>RKVY FPO Grant</td><td>&#8377;15 lakh for CHC machinery</td><td>Labour & machinery</td></tr>'
+    +'</table></div>';
+  document.getElementById('p-reduce').innerHTML=html;
+}
+
+/* CHARTS */
+function drawCharts(c){
+  var lA=Math.round(c.A2*c.lP/100),fA=Math.round(c.A2*c.fP/100),mA=Math.round(c.A2*c.mP/100),wA=Math.round(c.A2*c.wP/100),sA=Math.round(c.A2*c.sP/100),oA=Math.max(0,c.A2-lA-fA-mA-wA-sA);
+
+  var c1=document.getElementById('ch-cost');
+  if(c1) chartReg.c1=new Chart(c1,{type:'bar',data:{labels:['Labour','Fertiliser','Machinery','Irrigation','Seeds','Others'],datasets:[{label:'&#8377;/q',data:[lA,fA,mA,wA,sA,oA],backgroundColor:['#1976D2','#388E3C','#F57C00','#00897B','#7B1FA2','#78909C'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(v){return '&#8377;'+N(v.raw)+'/q';}}}},scales:{y:{beginAtZero:true,ticks:{callback:function(v){return '&#8377;'+v.toLocaleString('en-IN');}},grid:{color:'rgba(0,0,0,0.05)'}},x:{grid:{display:false}}}}});
+
+  var c2=document.getElementById('ch-comp');
+  if(c2) chartReg.c2=new Chart(c2,{type:'bar',data:{labels:['A2 (Paid-out)','A2+FL (Family labour)','C2 (Comprehensive)','MSP (Govt price)'],datasets:[{label:'&#8377;/q',data:[c.A2,c.AFL,c.C2,c.msp],backgroundColor:['#B3D4F5','#78B4EE','#3288C8','#7CB518'],borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{callback:function(v){return '&#8377;'+v.toLocaleString('en-IN');}},grid:{color:'rgba(0,0,0,0.05)'}},x:{grid:{display:false},ticks:{autoSkip:false,maxRotation:0,font:{size:11}}}}}});
+
+  var c3=document.getElementById('ch-mcmr');
+  if(c3){
+    var ys=[],tr=[],tc=[],mcarr=[],mrarr=[];
+    var maxY=Math.ceil(c.yieldQ*1.5);
+    var step=Math.max(1,Math.floor(maxY/12));
+    for(var q=0;q<=maxY;q+=step){
+      ys.push(q+' q');
+      tr.push(Math.round(c.msp*q));
+      var ratio=q/c.yieldQ;
+      tc.push(Math.round(c.C2*Math.pow(ratio,1.1)*q));
+      mcarr.push(Math.round(c.A2*(1+0.07*(ratio-1))));
+      mrarr.push(c.msp);
+    }
+    chartReg.c3=new Chart(c3,{type:'line',data:{labels:ys,datasets:[{label:'Total Revenue (TR)',data:tr,borderColor:'#7CB518',borderWidth:2.5,fill:false,tension:.3,pointRadius:3},{label:'Total Cost (TC — C2 basis)',data:tc,borderColor:'#ef5350',borderWidth:2.5,fill:false,tension:.3,borderDash:[6,3],pointRadius:3},{label:'MC (&#8377;/q)',data:mcarr,borderColor:'#F57C00',borderWidth:2,fill:false,tension:.3,pointRadius:2,yAxisID:'y2'},{label:'MR = MSP',data:mrarr,borderColor:'#1976D2',borderWidth:2,fill:false,pointRadius:0,borderDash:[4,4],yAxisID:'y2'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:12,font:{size:11}}}},scales:{y:{beginAtZero:true,title:{display:true,text:'&#8377;/Hectare'},ticks:{callback:function(v){return '&#8377;'+v.toLocaleString('en-IN');}},grid:{color:'rgba(0,0,0,0.05)'}},y2:{position:'right',title:{display:true,text:'&#8377;/Quintal'},ticks:{callback:function(v){return '&#8377;'+v.toLocaleString('en-IN');}},grid:{display:false}},x:{grid:{display:false}}}}});
+  }
+
+  var c4=document.getElementById('ch-mvp');
+  if(c4){
+    var inpX=[],mvpD=[],micD=[];
+    var base=c.A2*c.yieldQ;
+    for(var pct=30;pct<=200;pct+=10){
+      var inp=Math.round(base*pct/100);
+      inpX.push('&#8377;'+Math.round(inp/1000)+'K');
+      var ye=c.yieldQ*Math.pow(pct/100,0.7);
+      mvpD.push(Math.round(c.msp*ye/(inp/1000)));
+      micD.push(Math.round(c.AFL*c.yieldQ/(base/1000)));
+    }
+    chartReg.c4=new Chart(c4,{type:'line',data:{labels:inpX,datasets:[{label:'MVP (&#8377; per &#8377;1,000 input)',data:mvpD,borderColor:'#7CB518',borderWidth:2.5,fill:false,tension:.3,pointRadius:3},{label:'MIC (&#8377; per &#8377;1,000 input)',data:micD,borderColor:'#ef5350',borderWidth:2.5,fill:false,tension:.3,borderDash:[6,3],pointRadius:2}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:12,font:{size:11}}}},scales:{y:{beginAtZero:false,title:{display:true,text:'&#8377; per &#8377;1,000 input'},grid:{color:'rgba(0,0,0,0.05)'}},x:{grid:{display:false},ticks:{maxRotation:45,font:{size:10},autoSkip:true,maxTicksLimit:10}}}}});
+  }
+}
+</script>
+</body>
+</html>
